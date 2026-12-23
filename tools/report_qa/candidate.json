@@ -1,0 +1,33 @@
+{
+  "dataset": "synthetic-report",
+  "revision": 1,
+  "producer": "writer",
+  "version": "v2",
+  "cost_usd": 0.12,
+  "records": [
+    {
+      "id": "record-0",
+      "decision": "supported",
+      "confidence": 0.9,
+      "source": "snapshot-0"
+    },
+    {
+      "id": "record-1",
+      "decision": "contradicted",
+      "confidence": 0.9,
+      "source": "snapshot-1"
+    },
+    {
+      "id": "record-2",
+      "decision": "supported",
+      "confidence": 0.9,
+      "source": "snapshot-2"
+    },
+    {
+      "id": "record-3",
+      "decision": "insufficient",
+      "confidence": 0.9,
+      "source": "snapshot-3"
+    }
+  ]
+}

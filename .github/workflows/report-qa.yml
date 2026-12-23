@@ -1,0 +1,23 @@
+name: Offline report QA
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '30 3 * * 1'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests/unit -p test_report_qa.py
+      - run: python -m unittest discover -s tests/unit -p test_report_registry.py
+      - run: python -m vxis.evaluation.report_qa tools/report_qa/manifest.json tools/report_qa/base.json tools/report_qa/candidate.json out
+      - if: always()
+        run: if test -f out/dashboard.md; then cat out/dashboard.md >> "$GITHUB_STEP_SUMMARY"; fi

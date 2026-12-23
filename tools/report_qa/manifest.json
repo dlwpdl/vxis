@@ -1,0 +1,35 @@
+{
+  "dataset": "synthetic-report",
+  "revision": 1,
+  "reviewer": "editor",
+  "cases": [
+    {
+      "id": "record-0",
+      "environment": "document",
+      "split": "golden",
+      "label": "supported",
+      "source": "snapshot-0"
+    },
+    {
+      "id": "record-1",
+      "environment": "timeline",
+      "split": "historical",
+      "label": "contradicted",
+      "source": "snapshot-1"
+    },
+    {
+      "id": "record-2",
+      "environment": "document",
+      "split": "blind",
+      "label": "supported",
+      "source": "snapshot-2"
+    },
+    {
+      "id": "record-3",
+      "environment": "timeline",
+      "split": "uncertain",
+      "label": "insufficient",
+      "source": "snapshot-3"
+    }
+  ]
+}
